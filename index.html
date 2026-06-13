@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Fatima Youth Federation of Yayamulla Church</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+    <!-- Sticky Header -->
+    <header>
+        <a href="index.html" class="logo-container">
+            <i class="fas fa-cross logo-icon"></i>
+            <div class="logo-text">FATIMA YOUTH</div>
+        </a>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="header-search" placeholder="Search users, posts, hashtags...">
+        </div>
+
+        <div class="header-actions">
+            <!-- Messages Toggle -->
+            <button class="icon-btn" id="messages-toggle-btn" title="Messages">
+                <i class="far fa-comment-alt"></i>
+            </button>
+
+            <!-- Notifications Bell -->
+            <button class="icon-btn" id="notification-bell-btn" title="Notifications">
+                <i class="far fa-bell"></i>
+                <span class="badge" id="notification-badge" style="display: none;">0</span>
+            </button>
+
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown-trigger" id="profile-trigger">
+                <img src="" id="header-avatar" class="avatar-circle" alt="User Profile" />
+                <span class="profile-name" id="header-fullname">User Name</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="profile-menu" id="profile-dropdown-menu">
+                <a href="profile.html" class="profile-menu-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                <a href="#" class="profile-menu-item" id="nav-settings-link"><i class="fas fa-cog"></i> Settings</a>
+                <a href="admin.html" class="profile-menu-item" id="dropdown-admin-link" style="display: none;"><i class="fas fa-user-shield"></i> Admin Dashboard</a>
+                <div class="profile-menu-item logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-wrapper" id="home-feed-view">
+        <!-- Left Sidebar - Navigation -->
+        <aside class="sidebar-left">
+            <div class="glass-card sidebar-card">
+                <nav class="nav-list">
+                    <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> <span>Home</span></a>
+                    <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> <span>Profile</span></a>
+                    <a href="gallery.html" class="nav-link"><i class="fas fa-images"></i> <span>Gallery</span></a>
+                    <a href="admin.html" class="nav-link admin-link" id="nav-admin-link" style="display: none;"><i class="fas fa-user-shield"></i> <span>Admin Dashboard</span></a>
+                    <a href="#" class="nav-link" id="sidebar-msg-btn" onclick="document.getElementById('messages-toggle-btn').click(); return false;"><i class="fas fa-envelope"></i> <span>Messages</span></a>
+                    <a href="#" class="nav-link" onclick="openSettingsModal(); return false;"><i class="fas fa-cog"></i> <span>Settings</span></a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Center Section - Feed -->
+        <section class="feed-container">
+            <!-- Create Post Card -->
+            <div class="glass-card create-post-card">
+                <div class="create-post-header">
+                    <img src="" class="avatar-circle" id="feed-post-avatar" style="width: 40px; height: 40px;" alt="" />
+                    <textarea id="post-textarea" placeholder="Share something with the church youth community..."></textarea>
+                </div>
+                
+                <!-- Media Upload Preview -->
+                <div class="post-preview-area" id="preview-container">
+                    <img src="" id="preview-img" alt="Uploaded photo" style="display: none;" />
+                    <video id="preview-video" style="display: none;" controls muted></video>
+                    <button class="remove-preview-btn" id="remove-preview" title="Remove Media"><i class="fas fa-times"></i></button>
+                </div>
+
+                <!-- Hashtags Area -->
+                <input type="text" id="post-hashtags-input" class="post-hashtags-input" placeholder="Add hashtags (e.g. #YouthMeet #Blessed)">
+
+                <div class="create-post-actions">
+                    <div class="upload-options">
+                        <label for="post-media-input" class="upload-btn-label">
+                            <i class="far fa-image"></i> Photo/Video
+                        </label>
+                        <input type="file" id="post-media-input" accept="image/*,video/*" style="display: none;" />
+                    </div>
+                    <button class="primary-btn" id="submit-post-btn">Post</button>
+                </div>
+            </div>
+
+            <!-- Feed List -->
+            <div class="feed-container" id="home-feed-list">
+                <!-- Posts populated dynamically from app.js -->
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p style="font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">FATIMA YOUTH FEDERATION OF YAYAMULLA CHURCH</p>
+                <p>© 2026 All Rights Reserved</p>
+            </footer>
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <!-- Who to Follow -->
+            <div class="glass-card right-widget">
+                <h3 class="widget-title"><i class="fas fa-user-plus" style="color: var(--primary);"></i> Who to Follow</h3>
+                <div class="follow-suggestions" id="who-to-follow-list">
+                    <!-- Loaded dynamically from app.js -->
+                </div>
+            </div>
+
+            <!-- Church Announcements -->
+            <div class="glass-card right-widget">
+                <h3 class="widget-title"><i class="fas fa-bullhorn" style="color: var(--secondary);"></i> Announcements</h3>
+                <div class="announcements-list" id="announcements-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="glass-card right-widget">
+                <h3 class="widget-title"><i class="far fa-calendar-alt" style="color: var(--accent);"></i> Upcoming Events</h3>
+                <div class="events-list" id="events-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Statistics Box -->
+            <div class="glass-card right-widget">
+                <h3 class="widget-title"><i class="fas fa-chart-line" style="color: var(--text-secondary);"></i> Platform Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="number" id="stat-total-users">0</div>
+                        <div class="label">Total Members</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="stat-total-posts" style="color: var(--secondary);">0</div>
+                        <div class="label">Total Posts</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Side Drawer - Notifications -->
+    <div class="side-drawer" id="notifications-drawer">
+        <div class="drawer-header">
+            <h3>Notifications</h3>
+            <button class="close-drawer-btn" id="close-notifications-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content" id="notifications-list">
+            <!-- Loaded dynamically from app.js -->
+        </div>
+    </div>
+
+    <!-- Side Drawer - Messages/Chats -->
+    <div class="side-drawer" id="messages-drawer">
+        <!-- Chat Threads List View -->
+        <div id="chat-threads-view" style="display: flex; flex-direction: column; height: 100%;">
+            <div class="drawer-header">
+                <h3>Messages</h3>
+                <button class="close-drawer-btn" id="close-messages-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-content chat-threads-list" id="chat-threads-container">
+                <!-- Loaded dynamically from app.js -->
+            </div>
+        </div>
+
+        <!-- Chat Conversation Messages View -->
+        <div id="chat-messages-view" class="active-chat-box">
+            <div class="chat-box-header" id="chat-header-user">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="chat-messages-container" id="chat-messages-container">
+                <!-- Chat bubbles -->
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input-field" placeholder="Type a message..." onkeypress="handleChatMessageSubmit(event)" />
+                <button class="send-comment-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal container (shared overlay dynamically handled by app.js) -->
+    <div id="settings-edit-modal" class="modal-overlay"></div>
+
+    <!-- Lightbox Viewer container -->
+    <div id="lightbox-viewer" class="lightbox-overlay"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Sync create-post avatar image
+        document.addEventListener('DOMContentLoaded', () => {
+            const feedAvatar = document.getElementById('feed-post-avatar');
+            if (feedAvatar && currentUser) {
+                feedAvatar.src = getAvatarUrl(currentUser);
+            }
+            // Sync Admin Dropdown Link
+            const dropAdmin = document.getElementById('dropdown-admin-link');
+            if (dropAdmin && currentUser && currentUser.role === 'admin') {
+                dropAdmin.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

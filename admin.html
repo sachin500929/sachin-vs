@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Fatima Youth Federation of Yayamulla Church</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+    <!-- Sticky Header -->
+    <header>
+        <a href="index.html" class="logo-container">
+            <i class="fas fa-cross logo-icon"></i>
+            <div class="logo-text">FATIMA YOUTH</div>
+        </a>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="header-search" placeholder="Search users, posts, hashtags...">
+        </div>
+
+        <div class="header-actions">
+            <!-- Messages Toggle -->
+            <button class="icon-btn" id="messages-toggle-btn" title="Messages">
+                <i class="far fa-comment-alt"></i>
+            </button>
+
+            <!-- Notifications Bell -->
+            <button class="icon-btn" id="notification-bell-btn" title="Notifications">
+                <i class="far fa-bell"></i>
+                <span class="badge" id="notification-badge" style="display: none;">0</span>
+            </button>
+
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown-trigger" id="profile-trigger">
+                <img src="" id="header-avatar" class="avatar-circle" alt="User Profile" />
+                <span class="profile-name" id="header-fullname">User Name</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="profile-menu" id="profile-dropdown-menu">
+                <a href="profile.html" class="profile-menu-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                <a href="#" class="profile-menu-item" id="nav-settings-link"><i class="fas fa-cog"></i> Settings</a>
+                <a href="admin.html" class="profile-menu-item" id="dropdown-admin-link" style="display: none;"><i class="fas fa-user-shield"></i> Admin Dashboard</a>
+                <div class="profile-menu-item logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-wrapper" id="admin-view">
+        <!-- Left Sidebar - Navigation -->
+        <aside class="sidebar-left">
+            <div class="glass-card sidebar-card">
+                <nav class="nav-list">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+                    <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> <span>Profile</span></a>
+                    <a href="gallery.html" class="nav-link"><i class="fas fa-images"></i> <span>Gallery</span></a>
+                    <a href="admin.html" class="nav-link admin-link active"><i class="fas fa-user-shield"></i> <span>Admin Dashboard</span></a>
+                    <a href="#" class="nav-link" onclick="document.getElementById('messages-toggle-btn').click(); return false;"><i class="fas fa-envelope"></i> <span>Messages</span></a>
+                    <a href="#" class="nav-link" onclick="openSettingsModal(); return false;"><i class="fas fa-cog"></i> <span>Settings</span></a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Center Section - Admin panels -->
+        <section class="feed-container" style="grid-column: span 2;">
+            <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;"><i class="fas fa-user-shield" style="color: var(--secondary); margin-right: 0.5rem;"></i> Administration Control Panel</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <span>Review church community activity, manage profiles, and moderate flagged content.</span>
+                <button onclick="resetPlatformData()" class="danger-btn-outline" style="padding: 0.55rem 1.25rem; border-radius: var(--radius-sm);"><i class="fas fa-trash-alt" style="margin-right: 0.5rem;"></i> Reset Platform Data</button>
+            </p>
+
+            <!-- Admin Stats Row -->
+            <div class="admin-stats-grid">
+                <div class="glass-card admin-stat-card">
+                    <div class="admin-stat-icon users"><i class="fas fa-users"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="number" id="admin-total-users">0</span>
+                        <span class="label">Total Members</span>
+                    </div>
+                </div>
+
+                <div class="glass-card admin-stat-card">
+                    <div class="admin-stat-icon posts"><i class="fas fa-paper-plane"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="number" id="admin-total-posts">0</span>
+                        <span class="label">Total Posts</span>
+                    </div>
+                </div>
+
+                <div class="glass-card admin-stat-card">
+                    <div class="admin-stat-icon reports"><i class="fas fa-flag"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="number" id="admin-total-reports" style="color: var(--danger);">0</span>
+                        <span class="label">Active Reports</span>
+                    </div>
+                </div>
+
+                <div class="glass-card admin-stat-card">
+                    <div class="admin-stat-icon comments"><i class="fas fa-comments"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="number" id="admin-total-comments">0</span>
+                        <span class="label">Total Comments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Admin Grid Panels -->
+            <div class="admin-section-grid">
+                <!-- User Accounts list panel -->
+                <div class="glass-card admin-panel-card">
+                    <div class="admin-panel-header">
+                        <h3><i class="fas fa-users-cog" style="color: var(--primary); margin-right: 0.5rem;"></i> Manage Users</h3>
+                    </div>
+                    <div class="admin-list-container" id="admin-users-list">
+                        <!-- Loaded dynamically from app.js -->
+                    </div>
+                </div>
+
+                <!-- Moderation / Flagged content list panel -->
+                <div class="glass-card admin-panel-card">
+                    <div class="admin-panel-header">
+                        <h3><i class="fas fa-exclamation-triangle" style="color: var(--danger); margin-right: 0.5rem;"></i> Flagged Reports</h3>
+                    </div>
+                    <div class="admin-list-container" id="admin-reports-list">
+                        <!-- Loaded dynamically from app.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p style="font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">FATIMA YOUTH FEDERATION OF YAYAMULLA CHURCH</p>
+                <p>© 2026 All Rights Reserved</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Side Drawer - Notifications -->
+    <div class="side-drawer" id="notifications-drawer">
+        <div class="drawer-header">
+            <h3>Notifications</h3>
+            <button class="close-drawer-btn" id="close-notifications-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content" id="notifications-list">
+            <!-- Loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- Side Drawer - Messages/Chats -->
+    <div class="side-drawer" id="messages-drawer">
+        <!-- Chat Threads List View -->
+        <div id="chat-threads-view" style="display: flex; flex-direction: column; height: 100%;">
+            <div class="drawer-header">
+                <h3>Messages</h3>
+                <button class="close-drawer-btn" id="close-messages-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-content chat-threads-list" id="chat-threads-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Chat Conversation Messages View -->
+        <div id="chat-messages-view" class="active-chat-box">
+            <div class="chat-box-header" id="chat-header-user">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="chat-messages-container" id="chat-messages-container">
+                <!-- Chat bubbles -->
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input-field" placeholder="Type a message..." onkeypress="handleChatMessageSubmit(event)" />
+                <button class="send-comment-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal container -->
+    <div id="settings-edit-modal" class="modal-overlay"></div>
+
+    <!-- Lightbox Viewer container -->
+    <div id="lightbox-viewer" class="lightbox-overlay"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Sync Dropdown Link
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropAdmin = document.getElementById('dropdown-admin-link');
+            if (dropAdmin && currentUser && currentUser.role === 'admin') {
+                dropAdmin.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

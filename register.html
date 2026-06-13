@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Fatima Youth Federation of Yayamulla Church</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page-body" data-page="register">
+
+    <div class="glass-card auth-card" style="max-width: 480px;">
+        <div class="auth-header">
+            <h1 style="font-size: 1.6rem;">Join Fatima Youth Federation</h1>
+            <p>Create your profile account to get started</p>
+        </div>
+
+        <form id="register-form">
+            <!-- Custom Avatar Upload Area -->
+            <div class="avatar-upload-box">
+                <div class="avatar-upload-circle" id="avatar-upload-trigger">
+                    <img src="" id="avatar-preview-img" alt="Avatar Preview" style="display: none;" />
+                    <i class="fas fa-camera" id="upload-placeholder-icon"></i>
+                    <div class="overlay-text">Upload Photo</div>
+                </div>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display: none;" />
+                <span style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">Upload Profile Picture (Optional)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="fullname"><i class="fas fa-user" style="margin-right: 0.5rem;"></i> Full Name</label>
+                <input type="text" id="fullname" placeholder="e.g. John Doe" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="username"><i class="fas fa-at" style="margin-right: 0.5rem;"></i> Username</label>
+                <input type="text" id="username" placeholder="e.g. john_d" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> Email Address</label>
+                <input type="email" id="email" placeholder="e.g. john@church.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock" style="margin-right: 0.5rem;"></i> Password</label>
+                <input type="password" id="password" placeholder="Min. 8 chars, 1 uppercase, 1 number" required autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password"><i class="fas fa-shield-alt" style="margin-right: 0.5rem;"></i> Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Repeat password" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="primary-btn form-btn" style="margin-top: 1rem;">Register Account</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+            Already have an account? <a href="login.html" class="form-link">Sign In</a>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="alert-toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
